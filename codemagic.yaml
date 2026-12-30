@@ -1,0 +1,18 @@
+workflows:
+  android-apk:
+    name: Build Bot Hub APK
+    max_build_duration: 60
+    environment:
+      vars:
+        PACKAGE_NAME: "com.kaanlikan.bothub"
+      node: 20
+      java: 21
+    scripts:
+      - name: Build Android APK
+        script: |
+          npm init -y
+          npm install @capacitor/core @capacitor/cli @capacitor/android
+          npx cap sync android || (npx cap add android && npx cap sync android)
+          cd android && ./gradlew assembleDebug
+    artifacts:
+      - android/app/build/outputs/apk/debug/*.apk
