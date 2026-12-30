@@ -1,20 +1,30 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="tr">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Bot Hub</title>
   <style>
-    body { font-family: system-ui, sans-serif; background: #0f1115; color: #f3f4f6; margin: 0; padding: 24px; }
-    .card { border: 1px solid #272b34; border-radius: 14px; padding: 20px; background: #161920; }
-    .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; background: #1f2937; font-size: 12px; }
+    body { margin: 0; padding: 16px; background: #0d1017; color: #eef2f7; font-family: system-ui, sans-serif; }
+    .box { max-width: 520px; margin: 0 auto; background: #161b26; border: 1px solid #263042; border-radius: 14px; padding: 16px; }
+    button { padding: 10px 14px; border-radius: 10px; border: 0; background: #3b82f6; color: #fff; font-weight: 600; margin-top: 10px; }
+    pre { background: #0d1017; padding: 12px; border-radius: 10px; font-size: 12px; overflow: auto; }
   </style>
 </head>
 <body>
-  <div class="card">
-    <span class="badge">Hazır İskelet</span>
-    <h1>Bot Hub</h1>
-    <p>Kişisel kontrol APK'sı derlendi. Panel ve bot modülleri sonraki adımda bağlanacak.</p>
+  <div class="box">
+    <h2>Bot Hub</h2>
+    <p>Örnek test ekranı çalışıyor.</p>
+    <button onclick="tick()">Test Log Ekle</button>
+    <pre id="log">Hazır.</pre>
   </div>
+  <script>
+    let n = 0;
+    function tick() {
+      n++;
+      const el = document.getElementById('log');
+      el.textContent += '\n[' + n + '] Güncelleme testi OK';
+    }
+  </script>
 </body>
 </html>
