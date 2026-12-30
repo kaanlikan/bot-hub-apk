@@ -1,5 +1,9 @@
 {
   "appId": "com.kaanlikan.bothub",
   "appName": "Bot Hub",
-  "webDir": "www"
+  "webDir": "www",
+  "server": {
+    "url": "https://kaanlikan.github.io/bot-hub-apk/",
+    "cleartext": false
+  }
 }
